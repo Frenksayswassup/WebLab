@@ -23,7 +23,7 @@ export const siteConfig = {
 
   contact: {
     /** e.g. 'hello@weblab.al' — leave '' to hide */
-    email: '',
+    email: 'info@weblab.al',
     /** e.g. '+355 69 000 0000' — leave '' to hide */
     phone: '',
     /** WhatsApp number in international format without + or spaces, e.g. '355690000000' */
