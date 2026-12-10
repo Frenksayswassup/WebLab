@@ -5,6 +5,7 @@ import { stripLocale, useT } from '../../i18n'
 import { routes } from '../../routes'
 import { Footer } from './Footer'
 import { Navbar } from './Navbar'
+import { QuickContact } from './QuickContact'
 
 export function Layout({ children }: { children: ReactNode }) {
   const t = useT()
@@ -23,6 +24,7 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer cta={showCta} />
+      <QuickContact />
     </>
   )
 }

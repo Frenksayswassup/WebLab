@@ -39,6 +39,8 @@ export const en: Dictionary = {
     menu: 'Menu',
     language: 'Language',
     homeAria: 'WebLab — Home',
+    callUs: 'Call us',
+    whatsappUs: 'Message us on WhatsApp',
     breadcrumb: 'Breadcrumb',
     taglineA: 'Your ideas.',
     taglineB: 'Our digital expertise.',

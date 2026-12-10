@@ -44,6 +44,8 @@ export const sq = {
     menu: 'Menu',
     language: 'Gjuha',
     homeAria: 'WebLab — Kryefaqja',
+    callUs: 'Na telefononi',
+    whatsappUs: 'Na shkruani në WhatsApp',
     breadcrumb: 'Shtegu i navigimit',
     taglineA: 'Ideja juaj.',
     taglineB: 'Ekspertiza jonë digjitale.',

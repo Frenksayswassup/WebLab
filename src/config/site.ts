@@ -25,9 +25,9 @@ export const siteConfig = {
     /** e.g. 'hello@weblab.al' — leave '' to hide */
     email: 'info@weblab.al',
     /** e.g. '+355 69 000 0000' — leave '' to hide */
-    phone: '',
+    phone: '+355 69 830 3800',
     /** WhatsApp number in international format without + or spaces, e.g. '355690000000' */
-    whatsapp: '',
+    whatsapp: '355698303800',
     /** e.g. 'Tiranë, Shqipëri' — leave '' to hide */
     location: '',
     /** Office hours text, e.g. 'E hënë – E premte, 09:00 – 18:00' */

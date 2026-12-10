@@ -12,7 +12,7 @@ export default function Contact() {
   const details = [
     email && { k: c.email, v: email, href: `mailto:${email}` },
     phone && { k: c.phone, v: phone, href: `tel:${phone.replace(/\s/g, '')}` },
-    whatsapp && { k: c.whatsapp, v: `+${whatsapp}`, href: `https://wa.me/${whatsapp}` },
+    whatsapp && { k: c.whatsapp, v: phone || `+${whatsapp}`, href: `https://wa.me/${whatsapp}` },
     location && { k: c.location, v: location },
     hours && { k: c.hours, v: hours },
   ].filter(Boolean) as { k: string; v: string; href?: string }[]

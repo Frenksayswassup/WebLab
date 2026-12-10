@@ -15,7 +15,7 @@ export function Footer({ cta = true }: { cta?: boolean }) {
   const { t, locale } = useI18n()
   const nav = useNavItems()
   const socials = activeSocials()
-  const { email, phone, location } = siteConfig.contact
+  const { email, phone, whatsapp, location } = siteConfig.contact
 
   const head = 'text-sm text-white/50'
   const link = 'text-[0.95rem] font-medium text-white hover:text-accent-2'
@@ -86,6 +86,13 @@ export function Footer({ cta = true }: { cta?: boolean }) {
                 <li>
                   <a href={`tel:${phone.replace(/\s/g, '')}`} className={link}>
                     {phone}
+                  </a>
+                </li>
+              )}
+              {whatsapp && (
+                <li>
+                  <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className={link}>
+                    {t.contact.whatsapp}
                   </a>
                 </li>
               )}
