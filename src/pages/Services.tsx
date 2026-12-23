@@ -32,11 +32,8 @@ export default function Services() {
                   <span className="text-accent">{svc.index}</span> &nbsp;{c.title}
                 </p>
                 <h2 className="text-h2 mt-4">{c.headline}</h2>
-                {c.description.map((p, k) => (
-                  <p key={k} className="mt-5 text-muted">
-                    {p}
-                  </p>
-                ))}
+                {/* the full text lives on the service page, so the two don't compete in Google */}
+                <p className="mt-5 text-muted">{c.description[0]}</p>
                 <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
                   <ButtonLink to={routes.contactFor(svc.slug)}>{s.quote}</ButtonLink>
                   <TextLink to={routes.service(svc.slug)}>{s.explore}</TextLink>
@@ -46,7 +43,7 @@ export default function Services() {
               <div className="lg:col-span-5 lg:col-start-8">
                 <h3 className="label">{s.included}</h3>
                 <ul className="mt-4">
-                  {c.included.map((it) => (
+                  {c.capabilities.map((it) => (
                     <li key={it} className="border-t border-line py-3 text-[0.98rem] last:border-b">
                       {it}
                     </li>

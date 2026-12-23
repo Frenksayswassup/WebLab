@@ -3,6 +3,7 @@
 // colour-to-alpha (un-premultiply over white), so composited on white the logo is
 // pixel-identical to the original and its colours are never altered.
 // Usage: node scripts/brand-assets.mjs "WebLab logo.jpg"
+import { writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 const src = process.argv[2] ?? 'WebLab logo.jpg'
 const WHITE = { r: 255, g: 255, b: 255, alpha: 1 }
@@ -24,8 +25,9 @@ async function whiteToAlpha(input) {
   return sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } })
 }
 
+// Shown at most 106 px wide in the header, so 360 px covers 3x screens.
 // Full logo — opaque (for white plates) and transparent (for light surfaces)
-const fullBuf = await sharp(src).extract(full).resize({ width: 720 }).png().toBuffer()
+const fullBuf = await sharp(src).extract(full).resize({ width: 360 }).png().toBuffer()
 await sharp(fullBuf).webp({ quality: 92 }).toFile('src/assets/brand/weblab-logo.webp')
 await (await whiteToAlpha(fullBuf)).webp({ quality: 92, alphaQuality: 100 }).toFile('src/assets/brand/weblab-logo-transparent.webp')
 
@@ -36,14 +38,20 @@ const markBuf = await sharp(src).extract(mark)
 const markSquare = (size, pad) =>
   sharp(markBuf).resize(size - pad * 2, size - pad * 2, { fit: 'contain', background: WHITE })
     .extend({ top: pad, bottom: pad, left: pad, right: pad, background: WHITE })
-await markSquare(512, 40).png().toFile('public/favicon-512.png')
+await markSquare(512, 40).png({ palette: true, quality: 95 }).toFile('public/favicon-512.png')
 await markSquare(180, 16).png().toFile('public/apple-touch-icon.png')
-await markSquare(48, 3).png().toFile('public/favicon-48.png')
+const icon48 = await markSquare(48, 3).png().toBuffer()
+await writeFile('public/favicon-48.png', icon48)
+// favicon.ico (one PNG image in an ICO container) for browsers and crawlers that request it directly
+const ico = Buffer.alloc(22)
+ico.writeUInt16LE(1, 2); ico.writeUInt16LE(1, 4); ico[6] = 48; ico[7] = 48
+ico.writeUInt16LE(1, 10); ico.writeUInt16LE(32, 12); ico.writeUInt32LE(icon48.length, 14); ico.writeUInt32LE(22, 18)
+await writeFile('public/favicon.ico', Buffer.concat([ico, icon48]))
 const markPng = await markSquare(256, 8).png().toBuffer()
 await (await whiteToAlpha(markPng)).png().toFile('src/assets/brand/weblab-mark.png')
 
 // Square-ish logo for Google structured data (schema.org logo)
-await sharp(src).extract(full).resize({ width: 600 }).extend({ top: 40, bottom: 40, left: 40, right: 40, background: WHITE }).png().toFile('public/logo.png')
+await sharp(src).extract(full).resize({ width: 600 }).extend({ top: 40, bottom: 40, left: 40, right: 40, background: WHITE }).png({ palette: true, quality: 95 }).toFile('public/logo.png')
 
 // The Open Graph images (public/og-image.jpg, og-image-en.jpg) are designed separately.
 console.log('done')

@@ -18,8 +18,8 @@ export function Logo({ className, variant = 'light', priority }: LogoProps) {
     <img
       src={variant === 'light' ? logoTransparentUrl : logoUrl}
       alt="WebLab"
-      width={720}
-      height={272}
+      width={360}
+      height={136}
       decoding="async"
       fetchPriority={priority ? 'high' : 'auto'}
       className="block h-full w-auto select-none"

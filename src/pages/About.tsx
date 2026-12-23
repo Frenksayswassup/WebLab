@@ -1,5 +1,7 @@
+import { TextLink } from '../components/ui/Button'
 import { PageIntro, Section, SectionHead } from '../components/ui/Section'
 import { useT } from '../i18n'
+import { routes } from '../routes'
 
 export default function About() {
   const t = useT()
@@ -70,6 +72,10 @@ export default function About() {
               </li>
             ))}
           </ol>
+          <div className="flex flex-wrap gap-x-8 gap-y-4 lg:col-span-7 lg:col-start-6">
+            <TextLink to={routes.services}>{t.common.viewAllServices}</TextLink>
+            <TextLink to={routes.contact}>{t.common.requestQuote}</TextLink>
+          </div>
         </div>
       </Section>
     </>

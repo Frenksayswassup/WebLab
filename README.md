@@ -57,10 +57,14 @@ node scripts/brand-assets.mjs "WebLab logo.jpg"
 
 Search engines and social networks therefore see the real content without running JavaScript. In the browser React takes over (hydration) and navigation stays instant.
 
-- Page titles/descriptions: `src/i18n/sq.ts` / `en.ts` → `meta`, and `seoTitle` / `seoDescription` per service.
+- Privacy and Terms are public but `noindex` and left out of the sitemap (`isIndexable` in `src/seo.ts`), so Google stops showing them as sitelinks.
+- `src/config/site.ts` → `contentUpdated`: change it when page content really changes; it is the sitemap's `lastmod`.
+- Structured data uses `Organization` until a real street and city are set in `business.address`; then it switches to `ProfessionalService` (a LocalBusiness type).
+- `public/0405b4c6c25cfba8d2f30d1217e24011.txt` is the public IndexNow key (Bing and others).
+- Page titles/descriptions: `src/i18n/sq.ts` / `en.ts` → `meta`, and `h1` / `seoTitle` / `seoDescription` / `sections` per service.
 - Business details for Google (region in titles, address, areas served): `src/config/site.ts` → `business`.
 - All head tags and structured data come from `src/seo.ts`.
-- **`VITE_SITE_URL` must be set** in the hosting settings, otherwise the build warns and skips the sitemap.
+- `VITE_SITE_URL` is set in `.env.production` (hosting build variables override it). Without it the build warns and skips the sitemap.
 - Social preview images: `public/og-image.jpg` (sq) and `public/og-image-en.jpg` (en), 1200×630.
 
 ## Hosting

@@ -19,7 +19,7 @@ export interface PageSeo {
   ogLocaleAlternate: string[]
   title: string
   description: string
-  /** Page that should not appear in search results (404) */
+  /** Page that should not appear in search results (404, legal pages) */
   noindex: boolean
   status: 200 | 404
   /** Absolute when VITE_SITE_URL is set, otherwise root-relative */
@@ -30,16 +30,26 @@ export interface PageSeo {
   jsonLd: Record<string, unknown>
 }
 
-/** Every public page, without language prefix. Used for prerendering and the sitemap. */
+const legalPaths = ['/privacy', '/terms']
+
+/** Every public page, without language prefix. Used for prerendering. */
 export const publicPaths = (): string[] => [
   '/',
   '/services',
   ...services.map((s) => `/services/${s.slug}`),
   '/about',
   '/contact',
-  '/privacy',
-  '/terms',
+  ...legalPaths,
 ]
+
+/**
+ * Legal pages stay public and linked in the footer, but carry `noindex` and are
+ * left out of the sitemap, so Google stops offering them as sitelinks under WebLab.
+ */
+export const isIndexable = (path: string) => !legalPaths.includes(path)
+
+/** Date of the last real content change (not the build date), for the sitemap. */
+export const lastModified = () => siteConfig.contentUpdated
 
 const base = () => siteConfig.url
 export const absoluteUrl = (path: string) => `${base()}${path}`
@@ -57,21 +67,34 @@ function organizationNode(locale: Locale) {
   const { email, phone } = siteConfig.contact
   const { address, areaServed } = siteConfig.business
   const socials = activeSocials().map((s) => s.url)
-  const hasAddress = Boolean(address.street || address.city)
+  // Google requires a real postal address for LocalBusiness types. Until one is set
+  // in siteConfig.business.address, WebLab is described as an Organization.
+  const hasAddress = Boolean(address.street && address.city)
 
   return {
-    '@type': 'ProfessionalService',
+    '@type': hasAddress ? 'ProfessionalService' : 'Organization',
     '@id': absoluteUrl('/#organization'),
     name: siteConfig.name,
-    url: absoluteUrl(localizePath('/', locale)),
-    logo: absoluteUrl('/logo.png'),
+    alternateName: siteConfig.alternateName,
+    url: absoluteUrl('/'),
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.png'), width: 680, height: 306 },
     image: absoluteUrl(ogImageFor(locale)),
     description: fillRegion(t.meta.home.description, locale),
     slogan: `${t.common.taglineA} ${t.common.taglineB}`,
     knowsLanguage: ['sq', 'en'],
     areaServed: areaServed.map((name) => ({ '@type': 'Country', name })),
     ...(email && { email }),
-    ...(phone && { telephone: phone.replace(/\s/g, '') }),
+    ...(phone && {
+      telephone: phone.replace(/\s/g, ''),
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        telephone: phone.replace(/\s/g, ''),
+        ...(email && { email }),
+        areaServed: address.country,
+        availableLanguage: ['sq', 'en'],
+      },
+    }),
     ...(hasAddress && {
       address: {
         '@type': 'PostalAddress',
@@ -99,6 +122,7 @@ function websiteNode() {
     '@id': absoluteUrl('/#website'),
     url: absoluteUrl('/'),
     name: siteConfig.name,
+    alternateName: siteConfig.alternateName,
     inLanguage: locales.map((l) => l.htmlLang),
     publisher: { '@id': absoluteUrl('/#organization') },
   }
@@ -151,7 +175,7 @@ export function getSeo(pathname: string): PageSeo {
       '@type': 'Service',
       '@id': absoluteUrl(`${L(neutral)}#service`),
       name: c.title,
-      serviceType: c.title,
+      serviceType: c.h1,
       description: c.seoDescription,
       url: absoluteUrl(L(neutral)),
       provider: { '@id': absoluteUrl('/#organization') },
@@ -188,7 +212,7 @@ export function getSeo(pathname: string): PageSeo {
     ogLocaleAlternate: locales.filter((l) => l.id !== locale).map((l) => l.og),
     title,
     description,
-    noindex: !found,
+    noindex: !found || !isIndexable(neutral),
     status: found ? 200 : 404,
     canonical: found ? absoluteUrl(L(neutral)) : null,
     alternates: found

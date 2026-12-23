@@ -7,7 +7,7 @@ import { prerender } from 'react-dom/static'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
 
-export { getSeo, publicPaths, renderHeadTags, absoluteUrl } from './seo'
+export { getSeo, publicPaths, isIndexable, lastModified, renderHeadTags, absoluteUrl } from './seo'
 export { locales, localizePath } from './i18n/locale'
 export { siteConfig } from './config/site'
 

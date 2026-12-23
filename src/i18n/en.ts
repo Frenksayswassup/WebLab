@@ -7,17 +7,17 @@ export const en: Dictionary = {
     defaultDescription:
       'WebLab is a digital studio that builds websites and online stores and manages social media for businesses that want to grow.',
     home: {
-      title: 'Web Design & Website Development in {region} | WebLab',
+      title: 'WebLab | Website Design, Online Stores & Digital Services in {region}',
       description:
-        'WebLab builds professional websites and online stores and manages social media for businesses in {region}. Modern, fast and built to be found on Google.',
+        'WebLab is a digital studio in {region}. We design websites, build online stores with admin dashboards and manage social media for businesses.',
     },
     services: {
-      title: 'Web Design, E-commerce & Social Media Services | WebLab',
+      title: 'Services: Web Design, E-commerce, Social Media | WebLab',
       description:
         'Website design and development, online stores, social media management, redesign, maintenance and SEO — digital solutions tailored to your business.',
     },
     about: {
-      title: 'About WebLab — Web Design Studio in {region}',
+      title: 'About Us: Digital Studio in {region} | WebLab',
       description: 'WebLab is a digital studio in {region} that helps businesses grow with well-crafted websites, online stores and social media.',
     },
     contact: {
@@ -57,9 +57,9 @@ export const en: Dictionary = {
   },
 
   hero: {
-    eyebrow: 'Web design · Websites · E-commerce',
+    eyebrow: 'Digital studio in Albania',
     note: 'Websites, online stores and social media for businesses that want to grow.',
-    titleLead: 'We build digital experiences',
+    titleLead: 'WebLab builds websites and online stores',
     titleAccent: 'that grow businesses.',
     text: 'From websites that represent your business with confidence, to online stores that sell and strategic social media management — we help you build a stronger digital presence.',
     primary: 'Start your project',
@@ -82,7 +82,7 @@ export const en: Dictionary = {
 
   servicesSection: {
     label: 'Services',
-    title: 'What we do',
+    title: 'Our services',
     text: 'Four areas, one goal: a digital presence that works for your business every day.',
     capabilities: 'Includes',
   },
@@ -112,6 +112,17 @@ export const en: Dictionary = {
       { n: '04', title: 'Development', text: 'Turning the approved design into a working website.' },
       { n: '05', title: 'Testing & launch', text: 'Testing responsiveness, performance and functionality before going live.' },
       { n: '06', title: 'Support', text: 'Providing maintenance and improvements whenever needed.' },
+    ],
+  },
+
+  areaSection: {
+    label: 'Where we work',
+    title: 'Digital services for businesses across Albania',
+    text: 'We take on projects from Tirana, Durrës, Vlorë, Shkodër, Elbasan, Fier and every other city. We communicate by phone, email or WhatsApp, so the process is the same wherever you are.',
+    items: [
+      { title: 'Shops and retailers', text: 'A product catalog, online orders and a panel where you manage products and prices yourself.', service: 'e-commerce' },
+      { title: 'Hotels and restaurants', text: 'Consistent Instagram and Facebook profiles that show your place, your menu and your offers.', service: 'social-media' },
+      { title: 'Companies and professionals', text: 'A website that explains your services clearly and brings in quote requests.', service: 'web-design' },
     ],
   },
 
@@ -152,8 +163,8 @@ export const en: Dictionary = {
 
   servicesPage: {
     label: 'Services',
-    title: 'Digital solutions built',
-    titleAccent: 'around your business.',
+    title: 'Web design, online stores and social media',
+    titleAccent: 'for your business.',
     text: 'From your first business website to a complete online store or a monthly social media strategy — choose one service or combine several.',
     included: 'What’s included',
     benefits: 'Benefits for you',
@@ -179,8 +190,8 @@ export const en: Dictionary = {
 
   about: {
     label: 'About us',
-    title: 'A digital studio for businesses',
-    titleAccent: 'that want to grow.',
+    title: 'WebLab is a digital studio in Albania',
+    titleAccent: 'for businesses that want to grow.',
     text: 'WebLab was born from a simple idea: every business deserves an online presence that truly represents it and works for it — not just a website that exists.',
     storyLabel: 'Our story',
     storyTitle: 'Why “Lab”?',

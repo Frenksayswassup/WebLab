@@ -11,17 +11,17 @@ export const sq = {
     defaultDescription:
       'WebLab është studio digjitale që ndërton faqe interneti, dyqane online dhe menaxhon rrjetet sociale për biznese që duan të rriten.',
     home: {
-      title: 'Web Design & Krijim Faqesh Interneti në {region} | WebLab',
+      title: 'WebLab | Krijim Faqesh Interneti & Dyqane Online në {region}',
       description:
-        'WebLab krijon faqe interneti profesionale, dyqane online dhe menaxhon rrjetet sociale për biznese në {region}. Dizajn modern, i shpejtë dhe gati për Google.',
+        'WebLab është studio digjitale në {region}. Krijojmë faqe interneti, dyqane online me panel administrimi dhe menaxhojmë rrjetet sociale për biznese.',
     },
     services: {
-      title: 'Shërbime Web Design, E-commerce & Social Media | WebLab',
+      title: 'Shërbimet: Web Design, E-commerce, Rrjete Sociale | WebLab',
       description:
         'Krijim faqesh interneti, dyqane online, menaxhim i rrjeteve sociale, ridizajn, mirëmbajtje dhe SEO. Zgjidhje digjitale të përshtatura për biznesin tuaj.',
     },
     about: {
-      title: 'Rreth WebLab — Studio Web Design në {region}',
+      title: 'Rreth nesh: Studio Digjitale në {region} | WebLab',
       description:
         'WebLab është studio digjitale në {region} që i ndihmon bizneset të rriten me faqe interneti, dyqane online dhe rrjete sociale të menduara mirë.',
     },
@@ -62,9 +62,9 @@ export const sq = {
   },
 
   hero: {
-    eyebrow: 'Web design · Faqe interneti · E-commerce',
+    eyebrow: 'Studio digjitale në Shqipëri',
     note: 'Faqe interneti, dyqane online dhe rrjete sociale për biznese që duan të rriten.',
-    titleLead: 'Ndërtojmë përvoja digjitale',
+    titleLead: 'WebLab ndërton faqe interneti dhe dyqane online',
     titleAccent: 'që rritin bizneset.',
     text: 'Nga faqe interneti që e përfaqësojnë biznesin tuaj me forcë, te dyqane online që shesin dhe menaxhim strategjik i rrjeteve sociale — ju ndihmojmë të ndërtoni një prani digjitale më të fortë.',
     primary: 'Nisni projektin tuaj',
@@ -87,7 +87,7 @@ export const sq = {
 
   servicesSection: {
     label: 'Shërbimet',
-    title: 'Çfarë bëjmë',
+    title: 'Shërbimet tona',
     text: 'Katër fusha, një qëllim: një prani digjitale që punon për biznesin tuaj çdo ditë.',
     capabilities: 'Përfshin',
   },
@@ -117,6 +117,17 @@ export const sq = {
       { n: '04', title: 'Zhvillimi', text: 'E kthejmë dizajnin e miratuar në një faqe interneti funksionale.' },
       { n: '05', title: 'Testimi & Lançimi', text: 'Testojmë responsivitetin, performancën dhe funksionalitetin përpara publikimit.' },
       { n: '06', title: 'Mbështetja', text: 'Ofrojmë mirëmbajtje dhe përmirësime sa herë që nevojitet.' },
+    ],
+  },
+
+  areaSection: {
+    label: 'Ku punojmë',
+    title: 'Shërbime digjitale për biznese në të gjithë Shqipërinë',
+    text: 'Pranojmë projekte nga Tirana, Durrësi, Vlora, Shkodra, Elbasani, Fieri dhe çdo qytet tjetër. Komunikojmë me telefon, email ose WhatsApp, prandaj procesi është i njëjtë kudo që ndodheni.',
+    items: [
+      { title: 'Dyqane dhe tregtarë', text: 'Katalog produktesh, porosi online dhe një panel ku i menaxhoni vetë produktet dhe çmimet.', service: 'e-commerce' },
+      { title: 'Hotele dhe restorante', text: 'Profile të rregullta në Instagram dhe Facebook, që tregojnë ambientin, menunë dhe ofertat.', service: 'social-media' },
+      { title: 'Kompani dhe profesionistë', text: 'Një faqe interneti që shpjegon qartë shërbimet tuaja dhe sjell kërkesa për ofertë.', service: 'web-design' },
     ],
   },
 
@@ -158,8 +169,8 @@ export const sq = {
 
   servicesPage: {
     label: 'Shërbimet',
-    title: 'Zgjidhje digjitale të ndërtuara',
-    titleAccent: 'rreth biznesit tuaj.',
+    title: 'Web design, dyqane online dhe rrjete sociale',
+    titleAccent: 'për biznesin tuaj.',
     text: 'Nga faqja e parë e biznesit te një dyqan online i plotë ose një strategji mujore për rrjetet sociale — zgjidhni një shërbim ose kombinoni disa prej tyre.',
     included: 'Çfarë përfshihet',
     benefits: 'Përfitimet për ju',
@@ -185,8 +196,8 @@ export const sq = {
 
   about: {
     label: 'Rreth nesh',
-    title: 'Një studio digjitale për biznese',
-    titleAccent: 'që duan të rriten.',
+    title: 'WebLab është një studio digjitale në Shqipëri',
+    titleAccent: 'për biznese që duan të rriten.',
     text: 'WebLab lindi nga një ide e thjeshtë: çdo biznes meriton një prani online që e përfaqëson me të vërtetë dhe që punon për të, jo vetëm një faqe që ekziston.',
     storyLabel: 'Historia',
     storyTitle: 'Pse “Lab”?',

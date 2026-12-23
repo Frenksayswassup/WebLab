@@ -6,7 +6,7 @@
  *   dist/404.html, dist/en/404.html        (served with HTTP 404 by the host)
  *   dist/sitemap.xml, dist/robots.txt
  */
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -15,7 +15,7 @@ const root = resolve(import.meta.dirname, '..')
 const dist = join(root, 'dist')
 const ssrDir = join(root, 'dist-ssr')
 
-const { render, getSeo, publicPaths, renderHeadTags, locales, localizePath, siteConfig, absoluteUrl } = await import(
+const { render, getSeo, publicPaths, isIndexable, lastModified, renderHeadTags, locales, localizePath, siteConfig, absoluteUrl } = await import(
   pathToFileURL(join(ssrDir, 'entry-server.js')).href
 )
 
@@ -56,9 +56,15 @@ function preloadsFor(neutral) {
   return [...files].map((f) => `<link rel="modulepreload" href="/${f}" />`).join('\n    ')
 }
 
+/* Preload the two fonts every page uses, so headings don't wait for the CSS */
+const fontPreloads = (await readdir(join(dist, 'assets')))
+  .filter((f) => /^(inter-tight|archivo)-latin-wght-normal-.*\.woff2$/.test(f))
+  .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
+  .join('\n    ')
+
 async function writePage(url, outFile, neutral, extraAttr = '') {
   const [appHtml, seo] = [await render(url), getSeo(url)]
-  const head = [renderHeadTags(seo), preloadsFor(neutral)].filter(Boolean).join('\n    ')
+  const head = [renderHeadTags(seo), fontPreloads, preloadsFor(neutral)].filter(Boolean).join('\n    ')
   const html = template
     .replace('<html lang="sq">', `<html lang="${seo.htmlLang}">`)
     .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, head)
@@ -84,9 +90,9 @@ await writePage('/en/__not-found__', 'en/404.html', '/__not-found__', ' data-pag
 
 /* sitemap.xml + robots.txt */
 const base = siteConfig.url
-const today = new Date().toISOString().slice(0, 10)
 if (base) {
   const urls = publicPaths()
+    .filter(isIndexable)
     .flatMap((neutral) =>
       locales.map((l) => {
         const loc = absoluteUrl(localizePath(neutral, l.id))
@@ -94,7 +100,7 @@ if (base) {
           ...locales.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.htmlLang}" href="${absoluteUrl(localizePath(neutral, a.id))}" />`),
           `    <xhtml:link rel="alternate" hreflang="x-default" href="${absoluteUrl(neutral)}" />`,
         ].join('\n')
-        return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n  </url>`
+        return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastModified()}</lastmod>\n${alts}\n  </url>`
       }),
     )
     .join('\n')

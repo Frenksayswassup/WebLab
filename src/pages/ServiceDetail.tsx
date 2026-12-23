@@ -5,6 +5,7 @@ import { ButtonLink, TextLink } from '../components/ui/Button'
 import { Section, SectionHead } from '../components/ui/Section'
 import { getService, services } from '../data/services'
 import { pick, useI18n } from '../i18n'
+import { cn } from '../lib'
 import { routes } from '../routes'
 import NotFound from './NotFound'
 
@@ -28,6 +29,10 @@ function ServiceView({ slug }: { slug: string }) {
       <section className="border-b border-line pb-16 pt-32 sm:pb-20 sm:pt-40">
         <div className="wrap">
           <nav aria-label={t.common.breadcrumb} className="flex items-center gap-1.5 text-sm text-muted">
+            <Link to={routes.home} className="hover:text-ink">
+              {t.nav.home}
+            </Link>
+            <ChevronRight className="size-3.5" />
             <Link to={routes.services} className="hover:text-ink">
               {d.breadcrumb}
             </Link>
@@ -41,8 +46,9 @@ function ServiceView({ slug }: { slug: string }) {
               <p className="label">
                 <span className="text-accent">{service.index}</span> &nbsp;{c.title}
               </p>
-              <h1 className="text-h1 mt-5">{c.headline}</h1>
-              <p className="mt-7 max-w-2xl text-muted sm:text-[1.15rem]">{c.short}</p>
+              <h1 className="text-h1 mt-5">{c.h1}</h1>
+              <p className="mt-7 max-w-2xl font-display text-xl font-medium leading-snug sm:text-2xl">{c.headline}</p>
+              <p className="mt-4 max-w-2xl text-muted sm:text-[1.15rem]">{c.short}</p>
               <div className="mt-10">
                 <ButtonLink to={routes.contactFor(service.slug)}>{t.common.requestQuote}</ButtonLink>
               </div>
@@ -55,7 +61,7 @@ function ServiceView({ slug }: { slug: string }) {
       <Section tone="white">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="label">{d.overview}</p>
+            <h2 className="label">{d.overview}</h2>
             {c.description.map((p, i) => (
               <p key={i} className={i === 0 ? 'mt-5 font-display text-xl font-medium leading-snug sm:text-2xl' : 'mt-5 text-muted'}>
                 {p}
@@ -63,7 +69,7 @@ function ServiceView({ slug }: { slug: string }) {
             ))}
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <p className="label">{d.included}</p>
+            <h2 className="label">{d.included}</h2>
             <ol className="mt-4">
               {c.included.map((it, i) => (
                 <li key={it} className="grid grid-cols-[2.5rem_1fr] border-t border-line py-3.5 text-[0.98rem] last:border-b">
@@ -89,8 +95,28 @@ function ServiceView({ slug }: { slug: string }) {
         </ul>
       </Section>
 
+      {/* In-depth sections */}
+      {c.sections.map((sec, i) => (
+        <Section key={sec.title} tone={i % 2 === 0 ? 'white' : 'paper'}>
+          <SectionHead title={sec.title} text={sec.text} />
+          <ul className={cn('mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2', sec.items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3')}>
+            {sec.items.map((it) => (
+              <li key={it.title} className="border-t border-line pt-5">
+                <h3 className="text-xl">{it.title}</h3>
+                <p className="mt-2.5 text-[0.98rem] text-muted">{it.text}</p>
+                {it.link && (
+                  <TextLink to={routes.service(it.link)} className="mt-4 text-[0.95rem]">
+                    {pick(getService(it.link)!.content, locale).title}
+                  </TextLink>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ))}
+
       {/* Suitable + process */}
-      <Section tone="white">
+      <Section>
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHead title={d.suitable} />
@@ -117,7 +143,7 @@ function ServiceView({ slug }: { slug: string }) {
       </Section>
 
       {/* FAQ + other services */}
-      <Section>
+      <Section tone="white">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="text-h2 border-b border-line pb-6">{d.faq}</h2>
@@ -131,7 +157,7 @@ function ServiceView({ slug }: { slug: string }) {
             </dl>
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
-            <p className="label">{d.other}</p>
+            <h2 className="label">{d.other}</h2>
             <ul className="mt-4">
               {others.map((o) => (
                 <li key={o.slug} className="border-t border-line last:border-b">

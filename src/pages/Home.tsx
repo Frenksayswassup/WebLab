@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from '../components/ui/LocaleLink'
 import { ButtonLink, TextLink } from '../components/ui/Button'
 import { Section, SectionHead } from '../components/ui/Section'
-import { services } from '../data/services'
+import { getService, services } from '../data/services'
 import { pick, useI18n } from '../i18n'
 import { routes } from '../routes'
 
@@ -76,15 +76,16 @@ export default function Home() {
             return (
               <li key={s.slug} className="grid gap-4 border-t border-line py-9 last:border-b md:grid-cols-12 md:gap-8">
                 <div className="md:col-span-7">
-                  <p className="label">
+                  <h3 className="label">
                     <span className="text-accent">{s.index}</span> &nbsp;{c.title}
-                  </p>
-                  <h3 className="text-h3 mt-3 max-w-xl">{c.short}</h3>
+                  </h3>
+                  <p className="text-h3 mt-3 max-w-xl font-display font-medium tracking-[-0.022em] text-balance">{c.short}</p>
                 </div>
                 <div className="md:col-span-4 md:col-start-9 md:pt-1">
                   <p className="text-[0.95rem] text-muted">{c.capabilities.join(' · ')}</p>
                   <TextLink to={routes.service(s.slug)} className="mt-4 text-[0.95rem]">
                     {t.common.learnMore}
+                    <span className="sr-only">: {c.title}</span>
                   </TextLink>
                 </div>
               </li>
@@ -119,6 +120,22 @@ export default function Home() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      {/* Where we work */}
+      <Section>
+        <SectionHead label={t.areaSection.label} title={t.areaSection.title} text={t.areaSection.text} />
+        <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-3">
+          {t.areaSection.items.map((it) => (
+            <li key={it.title} className="border-t border-ink pt-5">
+              <h3 className="text-xl">{it.title}</h3>
+              <p className="mt-2.5 text-[0.98rem] text-muted">{it.text}</p>
+              <TextLink to={routes.service(it.service)} className="mt-4 text-[0.95rem]">
+                {pick(getService(it.service)!.content, locale).title}
+              </TextLink>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* FAQ */}

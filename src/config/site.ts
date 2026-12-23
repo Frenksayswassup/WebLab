@@ -18,6 +18,10 @@ export interface SocialLink {
 
 export const siteConfig = {
   name: 'WebLab',
+  /** Second name Google may use for the site if 'WebLab' alone is ambiguous */
+  alternateName: 'weblab.al',
+  /** Update when page content really changes (YYYY-MM-DD) — used as <lastmod> in sitemap.xml */
+  contentUpdated: '2026-12-23',
   /** Public URL, e.g. https://weblab.al — set VITE_SITE_URL (see .env.example). Trailing slashes are removed. */
   url: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? '').trim().replace(/\/+$/, ''),
 
