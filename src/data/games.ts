@@ -1,6 +1,7 @@
 import type { Locale } from '../i18n/locale'
 import type { CreateGame } from '../games/weblab-run/weblab-run'
 import weblabRunCover from '../games/weblab-run/cover.webp'
+import weblabFlappyCover from '../games/weblab-flappy/cover.webp'
 
 export interface Game {
   slug: string
@@ -24,6 +25,17 @@ export const games: Game[] = [
     },
     seoTitle: { sq: 'WebLab Run: lojë falas online | WebLab', en: 'WebLab Run: Free Online Game | WebLab' },
     load: () => import('../games/weblab-run/weblab-run.js'),
+  },
+  {
+    slug: 'weblab-flappy',
+    title: 'WebLab Flappy',
+    cover: weblabFlappyCover,
+    text: {
+      sq: 'Fluturo me maskotën e WebLab mes pengesave dhe thyej rekordin tënd.',
+      en: 'Fly the WebLab mascot through the gaps and beat your own record.',
+    },
+    seoTitle: { sq: 'WebLab Flappy: lojë falas online | WebLab', en: 'WebLab Flappy: Free Online Game | WebLab' },
+    load: () => import('../games/weblab-flappy/weblab-flappy.js'),
   },
 ]
 export const getGame = (slug?: string) => games.find((g) => g.slug === slug)
