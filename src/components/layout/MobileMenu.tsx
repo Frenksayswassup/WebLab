@@ -22,7 +22,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
   }, [onClose])
 
   return (
-    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label={t.common.menu} className="fixed inset-x-0 bottom-0 top-[72px] z-40 flex flex-col overflow-y-auto bg-paper px-5 pb-8 md:hidden">
+    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label={t.common.menu} className="fixed inset-x-0 bottom-0 top-[72px] z-40 flex flex-col overflow-y-auto bg-paper px-5 pb-8 lg:hidden">
       <nav aria-label={t.nav.mainLabel}>
         <ul>
           {[{ to: routes.home, label: t.nav.home }, ...items].map((it) => (

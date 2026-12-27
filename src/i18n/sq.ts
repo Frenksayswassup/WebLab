@@ -29,6 +29,7 @@ export const sq = {
       title: 'Kontakt — Kërkoni Ofertë për Faqe Interneti | WebLab',
       description: 'Na tregoni për projektin tuaj: faqe interneti, dyqan online ose rrjete sociale. Ju kthejmë përgjigje me hapat e ardhshëm dhe një ofertë të qartë.',
     },
+    games: { title: 'Lojëra falas online | WebLab', description: 'Lojëra të vogla falas, të krijuara nga WebLab. Luani në shfletues, në kompjuter ose në telefon.' },
     privacy: { title: 'Politika e privatësisë | WebLab', description: 'Si i mbledh, i përdor dhe i mbron WebLab të dhënat që ndani me ne përmes formularit të kontaktit.' },
     terms: { title: 'Kushtet e përdorimit | WebLab', description: 'Kushtet e përdorimit të faqes së WebLab: përmbajtja, pronësia intelektuale dhe kufizimi i përgjegjësisë.' },
     notFound: { title: 'Faqja nuk u gjet | WebLab', description: 'Faqja që kërkuat nuk ekziston ose është zhvendosur.' },
@@ -55,6 +56,7 @@ export const sq = {
     home: 'Kryefaqja',
     services: 'Shërbimet',
     about: 'Rreth nesh',
+    games: 'Games',
     contact: 'Kontakt',
     cta: 'Kërkoni ofertë',
     mainLabel: 'Navigimi kryesor',
@@ -337,6 +339,14 @@ export const sq = {
         },
       ],
     },
+  },
+
+  gamesPage: {
+    label: 'Games',
+    title: 'Një pushim i shkurtër nga puna.',
+    text: 'Lojëra të vogla të krijuara nga WebLab. Luhen falas, në kompjuter dhe në telefon.',
+    play: 'Luaj',
+    all: 'Të gjitha lojërat',
   },
 
   notFound: {

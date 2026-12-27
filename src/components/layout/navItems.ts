@@ -6,6 +6,7 @@ export function useNavItems() {
   return [
     { to: routes.services, label: t.nav.services },
     { to: routes.about, label: t.nav.about },
+    { to: routes.games, label: t.nav.games },
     { to: routes.contact, label: t.nav.contact },
   ]
 }

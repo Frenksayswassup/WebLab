@@ -9,6 +9,7 @@
  *   • in the browser, to update <head> while visitors navigate.
  */
 import { activeSocials, siteConfig } from './config/site'
+import { games, getGame } from './data/games'
 import { getService, services } from './data/services'
 import { getDictionary, localeFromPath, localizePath, locales, pick, stripLocale, type Locale } from './i18n/locale'
 
@@ -37,6 +38,8 @@ export const publicPaths = (): string[] => [
   ...services.map((s) => `/services/${s.slug}`),
   '/about',
   '/contact',
+  '/games',
+  ...games.map((g) => `/games/${g.slug}`),
   '/privacy',
   '/terms',
 ]
@@ -132,6 +135,7 @@ export function getSeo(pathname: string): PageSeo {
     '/services': { ...t.meta.services, type: 'CollectionPage', crumb: t.nav.services },
     '/about': { ...t.meta.about, type: 'AboutPage', crumb: t.nav.about },
     '/contact': { ...t.meta.contact, type: 'ContactPage', crumb: t.nav.contact },
+    '/games': { ...t.meta.games, type: 'CollectionPage', crumb: t.nav.games },
     '/privacy': { ...t.meta.privacy, crumb: t.footer.privacy },
     '/terms': { ...t.meta.terms, crumb: t.footer.terms },
   }
@@ -158,6 +162,11 @@ export function getSeo(pathname: string): PageSeo {
       areaServed: siteConfig.business.areaServed.map((name) => ({ '@type': 'Country', name })),
     })
     graph.push(breadcrumb([home, { name: t.nav.services, path: L('/services') }, { name: c.title, path: L(neutral) }]))
+  } else if (neutral.startsWith('/games/') && getGame(neutral.slice('/games/'.length))) {
+    const game = getGame(neutral.slice('/games/'.length))!
+    title = game.seoTitle[locale]
+    description = game.text[locale]
+    graph.push(breadcrumb([home, { name: t.nav.games, path: L('/games') }, { name: game.title, path: L(neutral) }]))
   } else {
     found = false
     title = t.meta.notFound.title

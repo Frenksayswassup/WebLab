@@ -38,6 +38,10 @@ const pageSource = (neutral) =>
           ? 'src/pages/About.tsx'
           : neutral === '/contact'
             ? 'src/pages/Contact.tsx'
+            : neutral === '/games'
+              ? 'src/pages/Games.tsx'
+              : neutral.startsWith('/games/')
+                ? 'src/pages/GamePage.tsx'
             : neutral === '/privacy' || neutral === '/terms'
               ? 'src/pages/Legal.tsx'
               : 'src/pages/NotFound.tsx'

@@ -24,6 +24,7 @@ export const en: Dictionary = {
       title: 'Contact — Get a Quote for Your Website | WebLab',
       description: 'Tell us about your project — a website, an online store or social media. We will reply with the next steps and a clear quote.',
     },
+    games: { title: 'Free Online Games | WebLab', description: 'Small free games made by WebLab. Play in your browser, on a computer or a phone.' },
     privacy: { title: 'Privacy Policy | WebLab', description: 'How WebLab collects, uses and protects the information you share with us through the contact form.' },
     terms: { title: 'Terms of Use | WebLab', description: 'Terms of use for the WebLab website: content, intellectual property and limitation of liability.' },
     notFound: { title: 'Page Not Found | WebLab', description: 'The page you are looking for does not exist or has been moved.' },
@@ -50,6 +51,7 @@ export const en: Dictionary = {
     home: 'Home',
     services: 'Services',
     about: 'About us',
+    games: 'Games',
     contact: 'Contact',
     cta: 'Get a quote',
     mainLabel: 'Main navigation',
@@ -329,6 +331,14 @@ export const en: Dictionary = {
         },
       ],
     },
+  },
+
+  gamesPage: {
+    label: 'Games',
+    title: 'Take a short break.',
+    text: 'Small games made by WebLab. Free to play, on a computer or a phone.',
+    play: 'Play',
+    all: 'All games',
   },
 
   notFound: {

@@ -8,6 +8,8 @@ const Services = lazy(() => import('./pages/Services'))
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'))
 const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Games = lazy(() => import('./pages/Games'))
+const GamePage = lazy(() => import('./pages/GamePage'))
 const Legal = lazy(() => import('./pages/Legal'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -49,6 +51,8 @@ export default function App() {
                 <Route path="services/:slug" element={<ServiceDetail />} />
                 <Route path="about" element={<About />} />
                 <Route path="contact" element={<Contact />} />
+                <Route path="games" element={<Games />} />
+                <Route path="games/:slug" element={<GamePage />} />
                 <Route path="privacy" element={<Legal kind="privacy" />} />
                 <Route path="terms" element={<Legal kind="terms" />} />
                 <Route path="*" element={<NotFound />} />

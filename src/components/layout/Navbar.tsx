@@ -38,7 +38,7 @@ export function Navbar() {
             <Logo className="h-10" priority />
           </Link>
 
-          <div className="hidden items-center md:flex">
+          <div className="hidden items-center lg:flex">
             <nav aria-label={t.nav.mainLabel}>
               <ul className="flex items-center gap-8">
                 {items.map((it) => (
@@ -66,7 +66,7 @@ export function Navbar() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-3 md:hidden">
+          <div className="flex items-center gap-3 lg:hidden">
           <LanguageSwitch />
           <button
             type="button"
