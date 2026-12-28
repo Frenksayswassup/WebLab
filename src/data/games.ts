@@ -3,6 +3,7 @@ import type { CreateGame } from '../games/weblab-run/weblab-run'
 import weblabRunCover from '../games/weblab-run/cover.webp'
 import weblabFlappyCover from '../games/weblab-flappy/cover.webp'
 import weblabSpaceCover from '../games/weblab-space/cover.webp'
+import weblabSnakeCover from '../games/weblab-snake/cover.webp'
 
 export interface Game {
   slug: string
@@ -51,6 +52,18 @@ export const games: Game[] = [
     seoTitle: { sq: 'WebLab Space: lojë falas online | WebLab', en: 'WebLab Space: Free Online Game | WebLab' },
     touchButton: true,
     load: () => import('../games/weblab-space/weblab-space.js'),
+  },
+  {
+    slug: 'weblab-snake',
+    title: 'WebLab Snake',
+    cover: weblabSnakeCover,
+    text: {
+      sq: 'Loja klasike e gjarprit me maskotën e WebLab: mblidh biskotat, rritu dhe thyej rekordin tënd.',
+      en: 'The classic snake game with the WebLab mascot: eat the cookies, grow longer and beat your own record.',
+    },
+    seoTitle: { sq: 'WebLab Snake: lojë falas online | WebLab', en: 'WebLab Snake: Free Online Game | WebLab' },
+    touchButton: true,
+    load: () => import('../games/weblab-snake/weblab-snake.js'),
   },
 ]
 export const getGame = (slug?: string) => games.find((g) => g.slug === slug)
