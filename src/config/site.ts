@@ -35,10 +35,10 @@ export const siteConfig = {
   },
 
   social: [
-    { id: 'instagram', label: 'Instagram', url: '' },
+    { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/weblab_al/' },
     { id: 'facebook', label: 'Facebook', url: '' },
     { id: 'linkedin', label: 'LinkedIn', url: '' },
-    { id: 'tiktok', label: 'TikTok', url: '' },
+    { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@weblab_al' },
     { id: 'behance', label: 'Behance', url: '' },
   ] as SocialLink[],
 
