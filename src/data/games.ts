@@ -2,6 +2,7 @@ import type { Locale } from '../i18n/locale'
 import type { CreateGame } from '../games/weblab-run/weblab-run'
 import weblabRunCover from '../games/weblab-run/cover.webp'
 import weblabFlappyCover from '../games/weblab-flappy/cover.webp'
+import weblabSpaceCover from '../games/weblab-space/cover.webp'
 
 export interface Game {
   slug: string
@@ -9,6 +10,8 @@ export interface Game {
   cover: string
   text: Record<Locale, string>
   seoTitle: Record<Locale, string>
+  /** The game has its own touch button bottom-right: hide the floating contact buttons there on touchscreens. */
+  touchButton?: boolean
   /** Downloads the game's code. Called only when its page is opened. */
   load: () => Promise<{ createGame: CreateGame }>
 }
@@ -36,6 +39,18 @@ export const games: Game[] = [
     },
     seoTitle: { sq: 'WebLab Flappy: lojë falas online | WebLab', en: 'WebLab Flappy: Free Online Game | WebLab' },
     load: () => import('../games/weblab-flappy/weblab-flappy.js'),
+  },
+  {
+    slug: 'weblab-space',
+    title: 'WebLab Space',
+    cover: weblabSpaceCover,
+    text: {
+      sq: 'Piloto anijen e maskotës së WebLab, mposht armiqtë dhe thyej rekordin tënd.',
+      en: 'Fly the WebLab mascot’s spaceship, beat the enemies and break your own record.',
+    },
+    seoTitle: { sq: 'WebLab Space: lojë falas online | WebLab', en: 'WebLab Space: Free Online Game | WebLab' },
+    touchButton: true,
+    load: () => import('../games/weblab-space/weblab-space.js'),
   },
 ]
 export const getGame = (slug?: string) => games.find((g) => g.slug === slug)
